@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sopla — Encontrá tu viento</title>
+  <meta name="description" content="Los mejores spots de kitesurf, windsurf y wingfoil en Argentina. Encontrá tu spot por provincia y consultá las condiciones de viento.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+
+  <!-- NAVIGATION -->
+  <nav id="nav">
+    <a href="#" class="logo">Sopla</a>
+    <span class="nav-tag">AR</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <!-- Animated gradient background -->
+    <div class="hero-bg"></div>
+    <!-- Grain texture overlay -->
+    <div class="hero-grain"></div>
+
+    <div class="hero-content">
+
+      <!-- Headline -->
+      <div class="hero-type" aria-label="Encontrá tu viento">
+        <div class="line line-1">
+          <span class="w w-encontra">Encontrá</span>
+        </div>
+        <div class="line line-2">
+          <span class="w w-tu">tu</span>
+          <span class="w w-viento">viento</span>
+        </div>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="hero-sub">
+        <span class="w w-sub">Spots de viento</span>
+        <span class="w w-sub-sep">/</span>
+        <span class="w w-sub">Argentina</span>
+        <span class="w w-sub-sep">/</span>
+        <span class="w w-sub">Tiempo real</span>
+      </p>
+
+      <!-- Province selector -->
+      <div class="dropdown-wrap">
+        <button class="dropdown-trigger" id="dropdownTrigger" type="button">
+          <span class="trigger-content" id="triggerContent">
+            <span class="trigger-placeholder">Elegí tu provincia</span>
+          </span>
+          <span class="dropdown-arrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <button class="dropdown-option" data-province="bsas"><span class="opt-name">Buenos Aires</span><span class="opt-count">13</span></button>
+          <button class="dropdown-option" data-province="caba"><span class="opt-name">CABA / GBA</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="chubut"><span class="opt-name">Chubut</span><span class="opt-count">2</span></button>
+          <button class="dropdown-option" data-province="cba"><span class="opt-name">Córdoba</span><span class="opt-count">4</span></button>
+          <button class="dropdown-option" data-province="er"><span class="opt-name">Entre Ríos</span><span class="opt-count">7</span></button>
+          <button class="dropdown-option" data-province="lp"><span class="opt-name">La Pampa</span><span class="opt-count">1</span></button>
+          <button class="dropdown-option" data-province="mza"><span class="opt-name">Mendoza</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="nqn"><span class="opt-name">Neuquén</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="rn"><span class="opt-name">Río Negro</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="sj"><span class="opt-name">San Juan</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="sl"><span class="opt-name">San Luis</span><span class="opt-count">3</span></button>
+          <button class="dropdown-option" data-province="sc"><span class="opt-name">Santa Cruz</span><span class="opt-count">1</span></button>
+          <button class="dropdown-option" data-province="sf"><span class="opt-name">Santa Fe</span><span class="opt-count">2</span></button>
+          <button class="dropdown-option" data-province="tuc"><span class="opt-name">Tucumán</span><span class="opt-count">1</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <div class="results-zone">
+    <div class="spots-section" id="spotsSection">
+      <div class="spots-header">
+        <h2 id="spotsTitle"></h2>
+        <span class="spots-meta" id="spotsMeta"></span>
+      </div>
+      <div class="spots-list" id="spotsList"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="f-l">Sopla</div>
+      <div class="f-r">&copy; 2026 &middot; hecho con viento</div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>
