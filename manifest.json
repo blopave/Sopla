@@ -1,0 +1,17 @@
+{
+  "name": "Sopla — Encontrá tu viento",
+  "short_name": "Sopla",
+  "description": "Spots de kitesurf, windsurf y wingfoil en Argentina con viento en tiempo real",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A0E13",
+  "theme_color": "#0A0E13",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

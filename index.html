@@ -13,13 +13,38 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0E13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body class="locked">
 
   <!-- NAVIGATION -->
   <nav id="nav">
     <a href="#" class="logo">Sopla</a>
-    <span class="nav-tag">AR</span>
+    <div class="nav-right">
+      <span class="nav-tag">AR</span>
+      <button class="nav-theme-btn" id="themeToggle" title="Cambiar tema">
+        <svg class="theme-icon-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon-light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="nav-auth-btn" id="navAuthBtn">Ingresar</button>
+      <div class="nav-user hidden" id="navUser">
+        <button class="nav-avatar" id="navAvatar">U</button>
+        <div class="nav-user-menu" id="navUserMenu">
+          <span class="nav-user-name" id="navUserName">Usuario</span>
+          <button class="nav-user-opt" id="navFavsBtn">Mis spots</button>
+          <button class="nav-user-opt nav-logout" id="navLogout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -78,6 +103,11 @@
           <button class="dropdown-option" data-province="tuc"><span class="opt-name">Tucumán</span><span class="opt-count">1</span></button>
         </div>
       </div>
+
+      <button class="hero-cta" id="bestNowBtn" type="button">
+        <span class="cta-text">¿Dónde hay viento ahora?</span>
+        <span class="cta-arrow">→</span>
+      </button>
     </div>
   </section>
 
@@ -88,6 +118,7 @@
         <h2 id="spotsTitle"></h2>
         <span class="spots-meta" id="spotsMeta"></span>
       </div>
+      <div class="filters-wrap" id="filtersWrap"></div>
       <div class="spots-list" id="spotsList"></div>
     </div>
 
@@ -98,7 +129,67 @@
     </footer>
   </div>
 
+  <!-- Auth Modal -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-modal">
+      <button class="auth-close" id="authClose">&times;</button>
+      <div class="auth-brand">Sopla</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Ingresar</button>
+        <button class="auth-tab" data-tab="register">Crear cuenta</button>
+      </div>
+
+      <!-- Login -->
+      <form class="auth-form" id="authLoginForm">
+        <div class="auth-field">
+          <label for="loginEmail">Email</label>
+          <input type="email" name="email" id="loginEmail" required autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label for="loginPass">Contraseña</label>
+          <input type="password" name="password" id="loginPass" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="auth-submit" data-label="Ingresar">Ingresar</button>
+        <button type="button" class="auth-forgot" id="authForgot">¿Olvidaste tu contraseña?</button>
+      </form>
+
+      <!-- Register -->
+      <form class="auth-form hidden" id="authRegisterForm">
+        <div class="auth-field">
+          <label for="regName">Nombre</label>
+          <input type="text" name="name" id="regName" required autocomplete="name">
+        </div>
+        <div class="auth-field">
+          <label for="regEmail">Email</label>
+          <input type="email" name="email" id="regEmail" required autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label for="regPass">Contraseña</label>
+          <input type="password" name="password" id="regPass" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="auth-submit" data-label="Crear cuenta">Crear cuenta</button>
+      </form>
+
+      <!-- Reset password -->
+      <form class="auth-form hidden" id="authResetForm">
+        <p class="auth-reset-text">Ingresá tu email y te enviamos un link para restablecer tu contraseña.</p>
+        <div class="auth-field">
+          <label for="resetEmail">Email</label>
+          <input type="email" name="email" id="resetEmail" required autocomplete="email">
+        </div>
+        <button type="submit" class="auth-submit" data-label="Enviar link">Enviar link</button>
+        <button type="button" class="auth-forgot" id="authBackLogin">&larr; Volver a ingresar</button>
+      </form>
+
+      <div class="auth-error hidden" id="authError"></div>
+      <div class="auth-success hidden" id="authSuccess"></div>
+    </div>
+  </div>
+
   <!-- Scripts -->
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
