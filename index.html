@@ -16,6 +16,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
+  
   <meta name="theme-color" content="#0A0E13">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -24,110 +25,161 @@
   <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
-<body class="locked">
+<body>
 
-  <!-- NAVIGATION -->
-  <nav id="nav">
-    <a href="#" class="logo">Sopla</a>
-    <div class="nav-right">
-      <span class="nav-tag">AR</span>
-      <button class="nav-theme-btn" id="themeToggle" title="Cambiar tema">
-        <svg class="theme-icon-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg class="theme-icon-light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <button class="nav-auth-btn" id="navAuthBtn">Ingresar</button>
-      <div class="nav-user hidden" id="navUser">
-        <button class="nav-avatar" id="navAvatar">U</button>
-        <div class="nav-user-menu" id="navUserMenu">
-          <span class="nav-user-name" id="navUserName">Usuario</span>
-          <button class="nav-user-opt" id="navFavsBtn">Mis spots</button>
-          <button class="nav-user-opt nav-logout" id="navLogout">Cerrar sesión</button>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <!-- VIEWPORT CONTAINER — everything lives here -->
+  <div class="viewport" id="viewport">
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
     <!-- Animated gradient background -->
-    <div class="hero-bg"></div>
+    <div class="vp-bg" id="vpBg"></div>
     <!-- Grain texture overlay -->
-    <div class="hero-grain"></div>
+    <div class="vp-grain"></div>
 
-    <div class="hero-content">
-
-      <!-- Headline -->
-      <div class="hero-type" aria-label="Encontrá tu viento">
-        <div class="line line-1">
-          <span class="w w-encontra">Encontrá</span>
-        </div>
-        <div class="line line-2">
-          <span class="w w-tu">tu</span>
-          <span class="w w-viento">viento</span>
-        </div>
-      </div>
-
-      <!-- Subtitle -->
-      <p class="hero-sub">
-        <span class="w w-sub">Spots de viento</span>
-        <span class="w w-sub-sep">/</span>
-        <span class="w w-sub">Argentina</span>
-        <span class="w w-sub-sep">/</span>
-        <span class="w w-sub">Tiempo real</span>
-      </p>
-
-      <!-- Province selector -->
-      <div class="dropdown-wrap">
-        <button class="dropdown-trigger" id="dropdownTrigger" type="button">
-          <span class="trigger-content" id="triggerContent">
-            <span class="trigger-placeholder">Elegí tu provincia</span>
-          </span>
-          <span class="dropdown-arrow">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
+    <!-- NAVIGATION -->
+    <nav id="nav">
+      <a href="#" class="logo" id="logoHome">Sopla</a>
+      <div class="nav-breadcrumb" id="breadcrumb"></div>
+      <div class="nav-right">
+        <button class="nav-theme-btn" id="themeToggle" title="Cambiar tema">
+          <svg class="theme-icon-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <div class="dropdown-menu" id="dropdownMenu">
-          <button class="dropdown-option" data-province="bsas"><span class="opt-name">Buenos Aires</span><span class="opt-count">13</span></button>
-          <button class="dropdown-option" data-province="caba"><span class="opt-name">CABA / GBA</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="chubut"><span class="opt-name">Chubut</span><span class="opt-count">2</span></button>
-          <button class="dropdown-option" data-province="cba"><span class="opt-name">Córdoba</span><span class="opt-count">4</span></button>
-          <button class="dropdown-option" data-province="er"><span class="opt-name">Entre Ríos</span><span class="opt-count">7</span></button>
-          <button class="dropdown-option" data-province="lp"><span class="opt-name">La Pampa</span><span class="opt-count">1</span></button>
-          <button class="dropdown-option" data-province="mza"><span class="opt-name">Mendoza</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="nqn"><span class="opt-name">Neuquén</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="rn"><span class="opt-name">Río Negro</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="sj"><span class="opt-name">San Juan</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="sl"><span class="opt-name">San Luis</span><span class="opt-count">3</span></button>
-          <button class="dropdown-option" data-province="sc"><span class="opt-name">Santa Cruz</span><span class="opt-count">1</span></button>
-          <button class="dropdown-option" data-province="sf"><span class="opt-name">Santa Fe</span><span class="opt-count">2</span></button>
-          <button class="dropdown-option" data-province="tuc"><span class="opt-name">Tucumán</span><span class="opt-count">1</span></button>
+        <button class="nav-auth-btn" id="navAuthBtn">Ingresar</button>
+        <div class="nav-user hidden" id="navUser">
+          <button class="nav-avatar" id="navAvatar">U</button>
+          <div class="nav-user-menu" id="navUserMenu">
+            <span class="nav-user-name" id="navUserName">Usuario</span>
+            <button class="nav-user-opt" id="navFavsBtn">Mis spots</button>
+            <button class="nav-user-opt nav-logout" id="navLogout">Cerrar sesión</button>
+          </div>
         </div>
       </div>
+    </nav>
 
-      <button class="hero-cta" id="bestNowBtn" type="button">
-        <span class="cta-text">¿Dónde hay viento ahora?</span>
-        <span class="cta-arrow">→</span>
-      </button>
-    </div>
-  </section>
+    <!-- PANE 0 — Hero / Home -->
+    <section class="pane pane-0 active" id="pane0">
+      <div class="pane-inner pane-0-inner">
+        <!-- Headline -->
+        <div class="hero-type" aria-label="Encontrá tu viento">
+          <div class="line line-1">
+            <span class="w w-encontra">ENCONTRÁ TU</span>
+          </div>
+          <div class="line line-2">
+            <span class="w w-viento">viento</span>
+          </div>
+        </div>
 
-  <!-- RESULTS -->
-  <div class="results-zone">
-    <div class="spots-section" id="spotsSection">
-      <div class="spots-header">
-        <h2 id="spotsTitle"></h2>
-        <span class="spots-meta" id="spotsMeta"></span>
+        <!-- Subtitle -->
+        <p class="hero-sub">
+          <span class="w w-sub">Spots de viento en Argentina</span>
+          <span class="w w-sub-sep">—</span>
+          <span class="w w-sub">Tiempo real</span>
+        </p>
+
+        <!-- Province selector -->
+        <div class="dropdown-wrap" id="dropdownWrap">
+          <button class="dropdown-trigger" id="dropdownTrigger" type="button">
+            <span class="trigger-content" id="triggerContent">
+              <span class="trigger-placeholder">Elegí tu provincia</span>
+            </span>
+            <span class="dropdown-arrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <button class="dropdown-option" data-province="bsas"><span class="opt-name">Buenos Aires</span><span class="opt-count">13</span></button>
+            <button class="dropdown-option" data-province="caba"><span class="opt-name">CABA / GBA</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="chubut"><span class="opt-name">Chubut</span><span class="opt-count">2</span></button>
+            <button class="dropdown-option" data-province="cba"><span class="opt-name">Córdoba</span><span class="opt-count">4</span></button>
+            <button class="dropdown-option" data-province="er"><span class="opt-name">Entre Ríos</span><span class="opt-count">7</span></button>
+            <button class="dropdown-option" data-province="lp"><span class="opt-name">La Pampa</span><span class="opt-count">1</span></button>
+            <button class="dropdown-option" data-province="mza"><span class="opt-name">Mendoza</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="nqn"><span class="opt-name">Neuquén</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="rn"><span class="opt-name">Río Negro</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="sj"><span class="opt-name">San Juan</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="sl"><span class="opt-name">San Luis</span><span class="opt-count">3</span></button>
+            <button class="dropdown-option" data-province="sc"><span class="opt-name">Santa Cruz</span><span class="opt-count">1</span></button>
+            <button class="dropdown-option" data-province="sf"><span class="opt-name">Santa Fe</span><span class="opt-count">2</span></button>
+            <button class="dropdown-option" data-province="tuc"><span class="opt-name">Tucumán</span><span class="opt-count">1</span></button>
+          </div>
+        </div>
+
+        <button class="hero-cta" id="nearbyBtn" type="button">
+          <svg class="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="cta-text">Spots cerca tuyo</span>
+          <span class="cta-arrow">→</span>
+        </button>
+
+        <!-- Live ticker — top spots right now -->
+        <div class="hero-ticker" id="heroTicker">
+          <div class="ticker-loading">
+            <span class="ticker-dot"></span>
+            <span class="ticker-loading-text">Consultando viento...</span>
+          </div>
+        </div>
+
+        <!-- Footer inline -->
+        <div class="pane-footer">
+          <span class="pf-brand">Sopla</span>
+          <span class="pf-copy">&copy; 2026 · hecho con viento</span>
+        </div>
       </div>
-      <div class="filters-wrap" id="filtersWrap"></div>
-      <div class="spots-list" id="spotsList"></div>
-    </div>
+    </section>
 
-    <!-- FOOTER -->
-    <footer id="footer">
-      <div class="f-l">Sopla</div>
-      <div class="f-r">&copy; 2026 &middot; hecho con viento</div>
-    </footer>
-  </div>
+    <!-- PANE 1 — Spots List -->
+    <section class="pane pane-1" id="pane1">
+      <div class="pane-inner pane-1-inner">
+        <div class="pane-header">
+          <button class="pane-back" id="pane1Back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="pane-title-wrap">
+            <h2 class="pane-title" id="pane1Title"></h2>
+            <span class="pane-meta" id="pane1Meta"></span>
+          </div>
+        </div>
+        <div class="filters-wrap" id="filtersWrap"></div>
+        <div class="spots-list" id="spotsList"></div>
+      </div>
+    </section>
+
+    <!-- PANE 2 — Spot Detail -->
+    <section class="pane pane-2" id="pane2">
+      <div class="pane-inner pane-2-inner">
+        <div class="pane-header">
+          <button class="pane-back" id="pane2Back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="pane-title-wrap">
+            <h2 class="pane-title" id="pane2Title"></h2>
+            <span class="pane-meta" id="pane2Meta"></span>
+          </div>
+        </div>
+        <div class="spot-detail" id="spotDetail"></div>
+      </div>
+    </section>
+
+  </div><!-- /viewport -->
+
+  <!-- Bottom Nav (mobile) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-item" data-bnav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="bnav-item" data-bnav="nearby">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Cerca</span>
+    </button>
+    <button class="bnav-item" data-bnav="best">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+      <span>Viento</span>
+    </button>
+    <button class="bnav-item" data-bnav="favs">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Favoritos</span>
+    </button>
+  </nav>
 
   <!-- Auth Modal -->
   <div class="auth-overlay" id="authOverlay">
@@ -186,6 +238,9 @@
       <div class="auth-success hidden" id="authSuccess"></div>
     </div>
   </div>
+
+  <!-- Toast -->
+  <div class="copied-toast" id="copiedToast"></div>
 
   <!-- Scripts -->
   <script src="js/config.js"></script>

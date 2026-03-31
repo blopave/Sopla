@@ -1,4 +1,4 @@
-var CACHE = 'sopla-v2';
+var CACHE = 'sopla-v6';
 var STATIC = [
   './',
   './index.html',
