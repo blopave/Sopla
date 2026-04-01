@@ -478,58 +478,16 @@ body.light-mode .theme-icon-dark { display: none; }
   animation: reveal 1s var(--ease) forwards;
 }
 
-/* "ENCONTRÁ TU" — condensed, light weight, wide tracking */
-.w-encontra {
-  font-family: var(--font-head);
+/* "Sopla" — brand word, hero centerpiece */
+.w-brand {
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
-  font-size: clamp(1.1rem, .6rem + 2.2vw, 2.2rem);
-  letter-spacing: .35em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  color: var(--white-40);
-  animation-delay: .1s;
-}
-
-/* "viento" — serif italic, massive, the hero word */
-.w-viento {
-  font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(4.5rem, 2.5rem + 10vw, 12rem);
-  letter-spacing: -.03em;
-  line-height: .8;
+  letter-spacing: .02em;
+  line-height: .85;
   color: var(--white);
-  animation-delay: .25s;
-}
-
-.hero-sub {
-  overflow: hidden;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-}
-
-.w-sub {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(.7rem, .55rem + .3vw, .85rem);
-  color: var(--white-20);
-  letter-spacing: .06em;
-  opacity: 0;
-  transform: translateY(100%);
-  animation: reveal .8s var(--ease) .5s forwards;
-}
-
-.w-sub-sep {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-weight: 200;
-  font-size: .7rem;
-  color: var(--white-10);
-  opacity: 0;
-  transform: translateY(100%);
-  animation: reveal .8s var(--ease) .55s forwards;
+  animation-delay: .1s;
 }
 
 /* Hero CTA — Nearby button */

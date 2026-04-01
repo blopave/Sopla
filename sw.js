@@ -1,4 +1,4 @@
-var CACHE = 'sopla-v6';
+var CACHE = 'sopla-v7';
 var STATIC = [
   './',
   './index.html',
@@ -39,14 +39,14 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // Cache-first for static assets
+  // Network-first for static assets, fallback to cache (offline)
   e.respondWith(
-    caches.match(e.request).then(function (cached) {
-      return cached || fetch(e.request).then(function (resp) {
-        var clone = resp.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, clone); });
-        return resp;
-      });
+    fetch(e.request).then(function (resp) {
+      var clone = resp.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, clone); });
+      return resp;
+    }).catch(function () {
+      return caches.match(e.request);
     })
   );
 });

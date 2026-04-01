@@ -3,7 +3,7 @@
 **Version:** 1.0
 **Date:** Marzo 2026
 
-Landing page para Sopla, plataforma de spots de deportes acuáticos de viento en Sudamérica.
+Landing page para Sopla, plataforma de spots de deportes acuáticos de viento.
 
 ## Cómo correr
 

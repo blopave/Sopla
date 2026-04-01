@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
@@ -37,7 +37,7 @@
 
     <!-- NAVIGATION -->
     <nav id="nav">
-      <a href="#" class="logo" id="logoHome">Sopla</a>
+      <a href="#" class="logo hidden" id="logoHome">Sopla</a>
       <div class="nav-breadcrumb" id="breadcrumb"></div>
       <div class="nav-right">
         <button class="nav-theme-btn" id="themeToggle" title="Cambiar tema">
@@ -59,22 +59,12 @@
     <!-- PANE 0 — Hero / Home -->
     <section class="pane pane-0 active" id="pane0">
       <div class="pane-inner pane-0-inner">
-        <!-- Headline -->
-        <div class="hero-type" aria-label="Encontrá tu viento">
-          <div class="line line-1">
-            <span class="w w-encontra">ENCONTRÁ TU</span>
-          </div>
-          <div class="line line-2">
-            <span class="w w-viento">viento</span>
+        <!-- Brand -->
+        <div class="hero-type" aria-label="Sopla">
+          <div class="line">
+            <span class="w w-brand">Sopla</span>
           </div>
         </div>
-
-        <!-- Subtitle -->
-        <p class="hero-sub">
-          <span class="w w-sub">Spots de viento en Argentina</span>
-          <span class="w w-sub-sep">—</span>
-          <span class="w w-sub">Tiempo real</span>
-        </p>
 
         <!-- Province selector -->
         <div class="dropdown-wrap" id="dropdownWrap">
@@ -109,20 +99,6 @@
           <span class="cta-text">Spots cerca tuyo</span>
           <span class="cta-arrow">→</span>
         </button>
-
-        <!-- Live ticker — top spots right now -->
-        <div class="hero-ticker" id="heroTicker">
-          <div class="ticker-loading">
-            <span class="ticker-dot"></span>
-            <span class="ticker-loading-text">Consultando viento...</span>
-          </div>
-        </div>
-
-        <!-- Footer inline -->
-        <div class="pane-footer">
-          <span class="pf-brand">Sopla</span>
-          <span class="pf-copy">&copy; 2026 · hecho con viento</span>
-        </div>
       </div>
     </section>
 
@@ -242,9 +218,22 @@
   <!-- Toast -->
   <div class="copied-toast" id="copiedToast"></div>
 
+  <!-- Kill service worker during development -->
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.unregister(); });
+    });
+    caches.keys().then(function (keys) {
+      keys.forEach(function (k) { caches.delete(k); });
+    });
+  }
+  </script>
+
   <!-- Scripts -->
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
   <script src="js/auth.js"></script>
+
 </body>
 </html>
