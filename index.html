@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -70,41 +70,32 @@
           </div>
         </div>
 
-        <!-- Province selector -->
-        <div class="dropdown-wrap" id="dropdownWrap">
-          <button class="dropdown-trigger" id="dropdownTrigger" type="button">
-            <span class="trigger-content" id="triggerContent">
-              <span class="trigger-placeholder">Elegí tu provincia</span>
-            </span>
-            <span class="dropdown-arrow">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="dropdown-menu" id="dropdownMenu">
-            <button class="dropdown-option" data-province="bsas"><span class="opt-name">Buenos Aires</span><span class="opt-count">13</span></button>
-            <button class="dropdown-option" data-province="caba"><span class="opt-name">CABA / GBA</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="chubut"><span class="opt-name">Chubut</span><span class="opt-count">2</span></button>
-            <button class="dropdown-option" data-province="cba"><span class="opt-name">Córdoba</span><span class="opt-count">4</span></button>
-            <button class="dropdown-option" data-province="er"><span class="opt-name">Entre Ríos</span><span class="opt-count">7</span></button>
-            <button class="dropdown-option" data-province="lp"><span class="opt-name">La Pampa</span><span class="opt-count">1</span></button>
-            <button class="dropdown-option" data-province="mza"><span class="opt-name">Mendoza</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="nqn"><span class="opt-name">Neuquén</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="rn"><span class="opt-name">Río Negro</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="sj"><span class="opt-name">San Juan</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="sl"><span class="opt-name">San Luis</span><span class="opt-count">3</span></button>
-            <button class="dropdown-option" data-province="sc"><span class="opt-name">Santa Cruz</span><span class="opt-count">1</span></button>
-            <button class="dropdown-option" data-province="sf"><span class="opt-name">Santa Fe</span><span class="opt-count">2</span></button>
-            <button class="dropdown-option" data-province="tuc"><span class="opt-name">Tucumán</span><span class="opt-count">1</span></button>
+        <!-- Smart search -->
+        <div class="search-wrap" id="searchWrap">
+          <div class="search-input-wrap" id="searchTrigger">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="País, provincia o spot..." autocomplete="off">
+            <button class="search-clear hidden" id="searchClear">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
+          <div class="search-results" id="searchResults"></div>
         </div>
 
+        <div class="hero-ticker" id="heroTicker"></div>
+
         <div class="hero-actions">
-          <button class="hero-cta" id="nearbyBtn" type="button">
+          <button class="hero-cta hero-cta-primary" id="nearbyBtn" type="button">
             <svg class="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span class="cta-text">Spots cerca tuyo</span>
             <span class="cta-arrow">→</span>
           </button>
-          <button class="hero-cta hero-cta-map" id="mapBtn" type="button">
+          <button class="hero-cta hero-cta-secondary" id="bestBtn" type="button">
+            <svg class="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            <span class="cta-text">Mejores ahora</span>
+            <span class="cta-arrow">&rarr;</span>
+          </button>
+          <button class="hero-cta hero-cta-secondary hero-cta-map" id="mapBtn" type="button">
             <svg class="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
             <span class="cta-text">Ver mapa</span>
             <span class="cta-arrow">→</span>
@@ -244,18 +235,6 @@
 
   <!-- Toast -->
   <div class="copied-toast" id="copiedToast"></div>
-
-  <!-- Kill service worker during development -->
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (regs) {
-      regs.forEach(function (r) { r.unregister(); });
-    });
-    caches.keys().then(function (keys) {
-      keys.forEach(function (k) { caches.delete(k); });
-    });
-  }
-  </script>
 
   <!-- Scripts -->
   <script src="js/config.js"></script>

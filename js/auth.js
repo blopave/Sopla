@@ -396,6 +396,7 @@
   window.SoplaAuth = {
     isFavorite: isFavorite,
     toggleFavorite: toggleFavorite,
+    showFavorites: showMySpots,
     openModal: function () { showModal('login'); },
     isLoggedIn: function () { return !!currentUser; },
     isConfigured: function () { return configured; }

@@ -9,102 +9,119 @@
   /* -----------------------------------------------------------------------
      DATA
      ----------------------------------------------------------------------- */
-  var SPOTS = {
+  var SPOTS_BY_COUNTRY = {
+    ar: {
     bsas: [
-      { name: 'Punta Rasa', region: 'San Clemente del Tuyú', water: 'Flat', sports: ['Kite', 'Wing'], lat: -36.303, lng: -56.787, bestDir: [135, 270], level: 'inter' },
-      { name: 'Laguna de Chascomús', region: 'Chascomús', water: 'Laguna', sports: ['Kite', 'Wind'], lat: -35.573, lng: -58.006, bestDir: [180, 360], level: 'all' },
-      { name: 'Villa Gesell', region: 'Villa Gesell', water: 'Waves', sports: ['Kite', 'Surf'], lat: -37.262, lng: -56.971, bestDir: [135, 225], level: 'inter' },
+      { name: 'Punta Rasa', region: 'San Clemente del Tuyú', water: 'Flat', sports: ['Kite', 'Wing'], lat: -36.292, lng: -56.778, bestDir: [135, 270], level: 'inter' },
+      { name: 'Laguna de Chascomús', region: 'Chascomús', water: 'Laguna', sports: ['Kite', 'Wind'], lat: -35.591, lng: -58.023, bestDir: [180, 360], level: 'all' },
+      { name: 'Villa Gesell', region: 'Villa Gesell', water: 'Waves', sports: ['Kite', 'Surf'], lat: -37.245, lng: -56.954, bestDir: [135, 225], level: 'inter' },
       { name: 'Pinamar', region: 'Pinamar', water: 'Waves', sports: ['Kite'], lat: -37.108, lng: -56.861, bestDir: [135, 225], level: 'inter' },
       { name: 'Laguna Los Horcones', region: 'Pinamar', water: 'Flat', sports: ['Kite', 'Wing'], lat: -37.095, lng: -56.895, bestDir: [0, 360], level: 'all' },
-      { name: 'Mar del Plata', region: 'Gral. Pueyrredón', water: 'Waves', sports: ['Kite', 'Wind'], lat: -38.005, lng: -57.542, bestDir: [135, 270], level: 'inter' },
-      { name: 'Mar Chiquita', region: 'Mar Chiquita', water: 'Laguna', sports: ['Kite'], lat: -37.745, lng: -57.430, bestDir: [0, 360], level: 'all' },
-      { name: 'Monte Hermoso', region: 'Monte Hermoso', water: 'Waves', sports: ['Kite'], lat: -38.979, lng: -61.297, bestDir: [180, 315], level: 'inter' },
+      { name: 'Mar del Plata', region: 'Gral. Pueyrredón', water: 'Waves', sports: ['Kite', 'Wind'], lat: -38.099, lng: -57.545, bestDir: [135, 270], level: 'inter' },
+      { name: 'Mar Chiquita', region: 'Mar Chiquita', water: 'Laguna', sports: ['Kite'], lat: -37.743, lng: -57.416, bestDir: [0, 360], level: 'all' },
+      { name: 'Monte Hermoso', region: 'Monte Hermoso', water: 'Waves', sports: ['Kite'], lat: -38.989, lng: -61.303, bestDir: [180, 315], level: 'inter' },
       { name: 'Claromecó', region: 'Tres Arroyos', water: 'Waves', sports: ['Kite'], lat: -38.856, lng: -60.080, bestDir: [180, 270], level: 'inter' },
       { name: 'Necochea', region: 'Necochea', water: 'Waves', sports: ['Kite'], lat: -38.554, lng: -58.739, bestDir: [135, 270], level: 'inter' },
-      { name: 'Bahía San Blas', region: 'Patagones', water: 'Flat / Chop', sports: ['Kite', 'Wind'], lat: -40.547, lng: -62.225, bestDir: [180, 315], level: 'inter' },
-      { name: 'Laguna de Lobos', region: 'Lobos', water: 'Laguna', sports: ['Kite'], lat: -35.268, lng: -59.108, bestDir: [0, 360], level: 'all' },
-      { name: 'Punta Indio', region: 'Punta Indio', water: 'Río', sports: ['Kite'], lat: -35.268, lng: -57.291, bestDir: [90, 225], level: 'inter' }
+      { name: 'Bahía San Blas', region: 'Patagones', water: 'Flat / Chop', sports: ['Kite', 'Wind'], lat: -40.550, lng: -62.250, bestDir: [180, 315], level: 'inter' },
+      { name: 'Laguna de Lobos', region: 'Lobos', water: 'Laguna', sports: ['Kite'], lat: -35.282, lng: -59.118, bestDir: [0, 360], level: 'all' },
+      { name: 'Punta Indio', region: 'Punta Indio', water: 'Río', sports: ['Kite'], lat: -35.277, lng: -57.242, bestDir: [90, 225], level: 'inter' }
     ],
     caba: [
-      { name: 'Peru Beach', region: 'CABA', water: 'Río', sports: ['Kite'], lat: -34.542, lng: -58.474, bestDir: [135, 270], level: 'inter' },
-      { name: 'Punta Lara', region: 'Ensenada', water: 'Río', sports: ['Kite'], lat: -34.822, lng: -57.968, bestDir: [135, 270], level: 'inter' },
-      { name: 'Acassuso', region: 'San Isidro', water: 'Río', sports: ['Kite'], lat: -34.472, lng: -58.517, bestDir: [90, 225], level: 'inter' }
+      { name: 'Peru Beach', region: 'CABA', water: 'Río', sports: ['Kite'], lat: -34.471, lng: -58.491, bestDir: [135, 270], level: 'inter' },
+      { name: 'Punta Lara', region: 'Ensenada', water: 'Río', sports: ['Kite'], lat: -34.820, lng: -57.966, bestDir: [135, 270], level: 'inter' },
+      { name: 'Acassuso', region: 'San Isidro', water: 'Río', sports: ['Kite'], lat: -34.471, lng: -58.497, bestDir: [90, 225], level: 'inter' }
     ],
     chubut: [
-      { name: 'Rada Tilly', region: 'Comodoro Rivadavia', water: 'Waves', sports: ['Kite'], lat: -45.933, lng: -67.567, bestDir: [225, 360], level: 'avanz' },
-      { name: 'Lago Puelo', region: 'Lago Puelo', water: 'Flat / Lago', sports: ['Kite'], lat: -42.081, lng: -71.605, bestDir: [225, 360], level: 'inter' }
+      { name: 'Rada Tilly', region: 'Comodoro Rivadavia', water: 'Waves', sports: ['Kite'], lat: -45.918, lng: -67.547, bestDir: [225, 360], level: 'avanz' },
+      { name: 'Lago Puelo', region: 'Lago Puelo', water: 'Flat / Lago', sports: ['Kite'], lat: -42.061, lng: -71.597, bestDir: [225, 360], level: 'inter' }
     ],
     cba: [
-      { name: 'Embalse Los Molinos', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.823, lng: -64.517, bestDir: [0, 360], level: 'all' },
-      { name: 'Los Espinillos', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite'], lat: -31.836, lng: -64.510, bestDir: [0, 360], level: 'all' },
-      { name: 'Embalse Río Tercero', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -32.167, lng: -64.400, bestDir: [0, 360], level: 'all' },
-      { name: 'Dique San Roque', region: 'Punilla', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.375, lng: -64.453, bestDir: [315, 90], level: 'all' }
+      { name: 'Embalse Los Molinos', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.795, lng: -64.538, bestDir: [0, 360], level: 'all' },
+      { name: 'Los Espinillos', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite'], lat: -31.828, lng: -64.548, bestDir: [0, 360], level: 'all' },
+      { name: 'Embalse Río Tercero', region: 'Calamuchita', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -32.213, lng: -64.460, bestDir: [0, 360], level: 'all' },
+      { name: 'Dique San Roque', region: 'Punilla', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.367, lng: -64.450, bestDir: [315, 90], level: 'all' }
     ],
     er: [
-      { name: 'Ñandubaysal', region: 'Gualeguaychú', water: 'Río', sports: ['Kite', 'Wind'], lat: -33.003, lng: -58.465, bestDir: [135, 270], level: 'all' },
-      { name: 'Paraná', region: 'Paraná', water: 'Río', sports: ['Kite'], lat: -31.718, lng: -60.539, bestDir: [90, 225], level: 'inter' },
-      { name: 'Victoria', region: 'Victoria', water: 'Río', sports: ['Kite'], lat: -32.607, lng: -60.175, bestDir: [90, 225], level: 'inter' },
+      { name: 'Ñandubaysal', region: 'Gualeguaychú', water: 'Río', sports: ['Kite', 'Wind'], lat: -33.023, lng: -58.377, bestDir: [135, 270], level: 'all' },
+      { name: 'Paraná', region: 'Paraná', water: 'Río', sports: ['Kite'], lat: -31.733, lng: -60.510, bestDir: [90, 225], level: 'inter' },
+      { name: 'Victoria', region: 'Victoria', water: 'Río', sports: ['Kite'], lat: -32.620, lng: -60.155, bestDir: [90, 225], level: 'inter' },
       { name: 'Concepción del Uruguay', region: 'C. del Uruguay', water: 'Río', sports: ['Kite'], lat: -32.477, lng: -58.248, bestDir: [90, 270], level: 'inter' },
-      { name: 'Colón', region: 'Colón', water: 'Río', sports: ['Kite'], lat: -32.218, lng: -58.122, bestDir: [90, 270], level: 'all' },
-      { name: 'Concordia', region: 'Concordia', water: 'Río', sports: ['Kite'], lat: -31.383, lng: -57.987, bestDir: [90, 270], level: 'inter' },
-      { name: 'Federación', region: 'Federación', water: 'Lago', sports: ['Kite', 'Wind'], lat: -30.980, lng: -57.910, bestDir: [0, 360], level: 'all' }
+      { name: 'Colón', region: 'Colón', water: 'Río', sports: ['Kite'], lat: -32.225, lng: -58.142, bestDir: [90, 270], level: 'all' },
+      { name: 'Concordia', region: 'Concordia', water: 'Río', sports: ['Kite'], lat: -31.392, lng: -58.017, bestDir: [90, 270], level: 'inter' },
+      { name: 'Federación', region: 'Federación', water: 'Lago', sports: ['Kite', 'Wind'], lat: -30.986, lng: -57.920, bestDir: [0, 360], level: 'all' }
     ],
     lp: [
-      { name: 'Casa de Piedra', region: 'Puelén', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -38.183, lng: -67.133, bestDir: [225, 360], level: 'all' }
+      { name: 'Casa de Piedra', region: 'Puelén', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -38.181, lng: -67.181, bestDir: [225, 360], level: 'all' }
     ],
     mza: [
-      { name: 'Dique Potrerillos', region: 'Luján de Cuyo', water: 'Flat / Lago', sports: ['Kite', 'Wing'], lat: -32.951, lng: -69.201, bestDir: [225, 360], level: 'inter' },
-      { name: 'El Nihuil', region: 'San Rafael', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -35.042, lng: -68.676, bestDir: [180, 315], level: 'inter' },
-      { name: 'El Carrizal', region: 'Rivadavia', water: 'Flat / Lago', sports: ['Kite'], lat: -33.354, lng: -68.658, bestDir: [225, 360], level: 'inter' }
+      { name: 'Dique Potrerillos', region: 'Luján de Cuyo', water: 'Flat / Lago', sports: ['Kite', 'Wing'], lat: -32.959, lng: -69.191, bestDir: [225, 360], level: 'inter' },
+      { name: 'El Nihuil', region: 'San Rafael', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -35.083, lng: -68.750, bestDir: [180, 315], level: 'inter' },
+      { name: 'El Carrizal', region: 'Rivadavia', water: 'Flat / Lago', sports: ['Kite'], lat: -33.301, lng: -68.741, bestDir: [225, 360], level: 'inter' }
     ],
     nqn: [
-      { name: 'Lago Los Barreales', region: 'Confluencia', water: 'Flat / Lago', sports: ['Kite'], lat: -38.662, lng: -68.763, bestDir: [225, 360], level: 'all' },
-      { name: 'Lago Mari Menuco', region: 'Confluencia', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -38.633, lng: -68.617, bestDir: [225, 360], level: 'all' },
-      { name: 'San Martín de los Andes', region: 'Lácar', water: 'Flat / Lago', sports: ['Kite'], lat: -40.152, lng: -71.351, bestDir: [270, 45], level: 'inter' }
+      { name: 'Lago Los Barreales', region: 'Confluencia', water: 'Flat / Lago', sports: ['Kite'], lat: -38.550, lng: -68.823, bestDir: [225, 360], level: 'all' },
+      { name: 'Lago Mari Menuco', region: 'Confluencia', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -38.607, lng: -68.535, bestDir: [225, 360], level: 'all' },
+      { name: 'San Martín de los Andes', region: 'Lácar', water: 'Flat / Lago', sports: ['Kite'], lat: -40.168, lng: -71.445, bestDir: [270, 45], level: 'inter' }
     ],
     rn: [
-      { name: 'Bariloche', region: 'Nahuel Huapi', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -41.133, lng: -71.310, bestDir: [225, 360], level: 'inter' },
-      { name: 'Las Grutas', region: 'San Antonio', water: 'Waves', sports: ['Kite'], lat: -40.802, lng: -65.099, bestDir: [180, 315], level: 'inter' },
-      { name: 'El Cóndor', region: 'Viedma', water: 'Waves', sports: ['Kite'], lat: -41.050, lng: -62.828, bestDir: [180, 315], level: 'avanz' }
+      { name: 'Bariloche', region: 'Nahuel Huapi', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -41.105, lng: -71.469, bestDir: [225, 360], level: 'inter' },
+      { name: 'Las Grutas', region: 'San Antonio', water: 'Waves', sports: ['Kite'], lat: -40.756, lng: -64.943, bestDir: [180, 315], level: 'inter' },
+      { name: 'El Cóndor', region: 'Viedma', water: 'Waves', sports: ['Kite'], lat: -41.043, lng: -62.826, bestDir: [180, 315], level: 'avanz' }
     ],
     sj: [
-      { name: 'Cuesta del Viento', region: 'Rodeo', water: 'Flat / Lago', sports: ['Kite', 'Wind', 'Wing'], lat: -30.209, lng: -69.217, bestDir: [225, 315], level: 'all' },
-      { name: 'Dique Ullum', region: 'Ullum', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.440, lng: -68.730, bestDir: [225, 315], level: 'all' },
-      { name: 'Dique Punta Negra', region: 'Zonda', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.590, lng: -69.150, bestDir: [225, 315], level: 'inter' }
+      { name: 'Cuesta del Viento', region: 'Rodeo', water: 'Flat / Lago', sports: ['Kite', 'Wind', 'Wing'], lat: -30.171, lng: -69.105, bestDir: [225, 315], level: 'all' },
+      { name: 'Dique Ullum', region: 'Ullum', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.476, lng: -68.651, bestDir: [225, 315], level: 'all' },
+      { name: 'Dique Punta Negra', region: 'Zonda', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -31.520, lng: -68.818, bestDir: [225, 315], level: 'inter' }
     ],
     sl: [
-      { name: 'Potrero de los Funes', region: 'San Luis', water: 'Flat / Lago', sports: ['Kite'], lat: -33.230, lng: -66.230, bestDir: [0, 360], level: 'all' },
-      { name: 'Dique Piscu Yaco', region: 'Merlo', water: 'Flat / Lago', sports: ['Kite'], lat: -32.380, lng: -65.020, bestDir: [0, 360], level: 'all' },
-      { name: 'Dique Nogolí', region: 'Nogolí', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -33.100, lng: -66.020, bestDir: [0, 360], level: 'all' }
+      { name: 'Potrero de los Funes', region: 'San Luis', water: 'Flat / Lago', sports: ['Kite'], lat: -33.213, lng: -66.225, bestDir: [0, 360], level: 'all' },
+      { name: 'Dique Piscu Yaco', region: 'Merlo', water: 'Flat / Lago', sports: ['Kite'], lat: -32.553, lng: -64.955, bestDir: [0, 360], level: 'all' },
+      { name: 'Dique Nogolí', region: 'Nogolí', water: 'Flat / Lago', sports: ['Kite', 'Wind'], lat: -32.926, lng: -66.296, bestDir: [0, 360], level: 'all' }
     ],
     sc: [
-      { name: 'El Calafate', region: 'Lago Argentino', water: 'Flat / Lago', sports: ['Kite'], lat: -50.341, lng: -72.270, bestDir: [225, 360], level: 'avanz' }
+      { name: 'El Calafate', region: 'Lago Argentino', water: 'Flat / Lago', sports: ['Kite'], lat: -50.337, lng: -72.285, bestDir: [225, 360], level: 'avanz' }
     ],
     sf: [
-      { name: 'Laguna Melincué', region: 'Melincué', water: 'Flat / Laguna', sports: ['Kite'], lat: -33.731, lng: -61.456, bestDir: [0, 360], level: 'all' },
-      { name: 'Rosario', region: 'Rosario', water: 'Río', sports: ['Kite', 'Wind'], lat: -32.908, lng: -60.683, bestDir: [90, 225], level: 'inter' }
+      { name: 'Laguna Melincué', region: 'Melincué', water: 'Flat / Laguna', sports: ['Kite'], lat: -33.684, lng: -61.460, bestDir: [0, 360], level: 'all' },
+      { name: 'Rosario', region: 'Rosario', water: 'Río', sports: ['Kite', 'Wind'], lat: -32.957, lng: -60.604, bestDir: [90, 225], level: 'inter' }
     ],
     tuc: [
-      { name: 'Dique La Angostura', region: 'Tafí del Valle', water: 'Flat / Lago', sports: ['Kite'], lat: -26.935, lng: -65.682, bestDir: [0, 360], level: 'inter' }
+      { name: 'Dique La Angostura', region: 'Tafí del Valle', water: 'Flat / Lago', sports: ['Kite'], lat: -26.917, lng: -65.683, bestDir: [0, 360], level: 'inter' }
     ]
+    }
   };
 
-  var PROVINCES = {
-    bsas: 'Buenos Aires',
-    caba: 'CABA / GBA',
-    chubut: 'Chubut',
-    cba: 'Córdoba',
-    er: 'Entre Ríos',
-    lp: 'La Pampa',
-    mza: 'Mendoza',
-    nqn: 'Neuquén',
-    rn: 'Río Negro',
-    sj: 'San Juan',
-    sl: 'San Luis',
-    sc: 'Santa Cruz',
-    sf: 'Santa Fe',
-    tuc: 'Tucumán'
+  /* Flat alias for backward compat — points to Argentina */
+  var SPOTS = SPOTS_BY_COUNTRY.ar;
+
+  var COUNTRIES = {
+    ar: { name: 'Argentina', flag: '\ud83c\udde6\ud83c\uddf7' },
+    uy: { name: 'Uruguay', flag: '\ud83c\uddfa\ud83c\uddfe' },
+    br: { name: 'Brasil', flag: '\ud83c\udde7\ud83c\uddf7' },
+    cl: { name: 'Chile', flag: '\ud83c\udde8\ud83c\uddf1' }
   };
+
+  var REGIONS = {
+    ar: {
+      bsas: 'Buenos Aires',
+      caba: 'CABA / GBA',
+      chubut: 'Chubut',
+      cba: 'Córdoba',
+      er: 'Entre Ríos',
+      lp: 'La Pampa',
+      mza: 'Mendoza',
+      nqn: 'Neuquén',
+      rn: 'Río Negro',
+      sj: 'San Juan',
+      sl: 'San Luis',
+      sc: 'Santa Cruz',
+      sf: 'Santa Fe',
+      tuc: 'Tucumán'
+    }
+  };
+
+  /* Flat alias for backward compat */
+  var PROVINCES = REGIONS.ar;
 
   /* Province gradient hues — shift background color per province */
   var PROVINCE_HUES = {
@@ -155,11 +172,12 @@
   var spotsList = document.getElementById('spotsList');
   var filtersWrap = document.getElementById('filtersWrap');
   var spotDetail = document.getElementById('spotDetail');
-  var dropdownWrap = document.getElementById('dropdownWrap');
-  var trigger = document.getElementById('dropdownTrigger');
-  var menu = document.getElementById('dropdownMenu');
-  var triggerContent = document.getElementById('triggerContent');
-  var isOpen = false;
+  var searchWrap = document.getElementById('searchWrap');
+  var searchInput = document.getElementById('searchInput');
+  var searchResults = document.getElementById('searchResults');
+  var searchClear = document.getElementById('searchClear');
+  var searchIndex = [];
+  var searchOpen = false;
 
   var currentProvince = null;
   var currentPane = 0;
@@ -280,22 +298,83 @@
     return { text: 'Offshore', cls: 'shore-offshore', icon: '⬆', warn: true };
   }
 
-  /* Gear recommendation based on wind (80 kg rider reference) */
-  function getGearRecommendation(kts, sports) {
+  /* Gear recommendation — weight-scaled calculator */
+  function getGearForWeight(kts, weight, sports) {
+    var factor = weight / 80;
     var rec = [];
     if (sports.indexOf('Kite') !== -1) {
-      var k = kts < 10 ? null : kts < 14 ? '14–17' : kts < 18 ? '12–14' : kts < 22 ? '10–12' : kts < 27 ? '8–10' : kts < 32 ? '6–8' : '5–7';
-      if (k) rec.push({ sport: 'Kite', size: k + 'm²' });
+      var kiteBase = kts < 10 ? null : kts < 14 ? [14, 17] : kts < 18 ? [12, 14] : kts < 22 ? [10, 12] : kts < 27 ? [8, 10] : kts < 32 ? [6, 8] : [5, 7];
+      if (kiteBase) {
+        var lo = Math.round(kiteBase[0] * factor);
+        var hi = Math.round(kiteBase[1] * factor);
+        rec.push({ sport: 'Kite', size: lo + '–' + hi + 'm²' });
+      }
     }
     if (sports.indexOf('Wind') !== -1) {
-      var s = kts < 14 ? null : kts < 18 ? '7.5–9.0' : kts < 22 ? '6.0–7.5' : kts < 27 ? '5.0–6.0' : kts < 32 ? '4.2–5.0' : '3.7–4.2';
-      if (s) rec.push({ sport: 'Windsurf', size: s + 'm²' });
+      var sf = Math.pow(factor, 0.5);
+      var sailBase = kts < 14 ? null : kts < 18 ? [7.5, 9.0] : kts < 22 ? [6.0, 7.5] : kts < 27 ? [5.0, 6.0] : kts < 32 ? [4.2, 5.0] : [3.7, 4.2];
+      if (sailBase) {
+        var lo = (sailBase[0] * sf).toFixed(1);
+        var hi = (sailBase[1] * sf).toFixed(1);
+        rec.push({ sport: 'Windsurf', size: lo + '–' + hi + 'm²' });
+      }
     }
     if (sports.indexOf('Wing') !== -1) {
-      var w = kts < 12 ? null : kts < 16 ? '6–7' : kts < 21 ? '5–6' : kts < 26 ? '4–5' : '3–4';
-      if (w) rec.push({ sport: 'Wing', size: w + 'm²' });
+      var wf = Math.pow(factor, 0.6);
+      var wingBase = kts < 12 ? null : kts < 16 ? [6, 7] : kts < 21 ? [5, 6] : kts < 26 ? [4, 5] : [3, 4];
+      if (wingBase) {
+        var lo = (wingBase[0] * wf).toFixed(1);
+        var hi = (wingBase[1] * wf).toFixed(1);
+        rec.push({ sport: 'Wing', size: lo + '–' + hi + 'm²' });
+      }
     }
     return rec;
+  }
+
+  /* Legacy wrapper */
+  function getGearRecommendation(kts, sports) {
+    return getGearForWeight(kts, 80, sports);
+  }
+
+  /* Build visual nav timeline — hourly strip for today */
+  function buildNavTimeline(forecast) {
+    if (!forecast || !forecast[0] || !forecast[0].hours) return '';
+    var today = forecast[0];
+    var nowHour = new Date().getHours();
+    var html =
+      '<div class="nav-timeline">' +
+        '<div class="nav-tl-header">' +
+          '<span class="nav-tl-title">Ventana de hoy</span>' +
+          '<span class="nav-tl-legend">' +
+            '<span class="ntl-dot" style="background:var(--w-good)"></span>+12' +
+            '<span class="ntl-dot" style="background:var(--w-mid)"></span>7–12' +
+            '<span class="ntl-dot" style="background:var(--w-low)"></span>&lt;7' +
+          '</span>' +
+        '</div>' +
+        '<div class="nav-tl-strip">';
+    today.hours.forEach(function (h) {
+      var lv = windLevel(h.kts);
+      var isPast = h.hour < nowHour;
+      var isNow = h.hour === nowHour;
+      var cls = 'ntl-cell' + (isPast ? ' ntl-past' : '') + (isNow ? ' ntl-now' : '');
+      html += '<div class="' + cls + '" style="background:' + windColor(lv) + '" title="' + String(h.hour).padStart(2, '0') + ':00 — ' + h.kts + ' kts ' + degreesToCardinal(h.dir) + '"></div>';
+    });
+    html +=
+        '</div>' +
+        '<div class="nav-tl-hours">' +
+          '<span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>' +
+        '</div>' +
+      '</div>';
+    return html;
+  }
+
+  /* Build gear calculator HTML */
+  function buildGearCalcHTML(kts, weight, sports) {
+    var gear = getGearForWeight(kts, weight, sports);
+    if (gear.length === 0) return '<div class="gc-no-wind">Viento insuficiente para calcular equipo</div>';
+    return gear.map(function (g) {
+      return '<div class="gear-item"><span class="gear-sport">' + g.sport + '</span><span class="gear-size">' + g.size + '</span></div>';
+    }).join('');
   }
 
   /* Wind trend — next 3h vs current */
@@ -482,8 +561,8 @@
   function showPane(n) {
     currentPane = n;
     pane0.classList.toggle('active', n === 0);
-    pane1.classList.toggle('active', n >= 1);
-    pane2.classList.toggle('active', n >= 2);
+    pane1.classList.toggle('active', n === 1);
+    pane2.classList.toggle('active', n === 2);
 
     viewport.classList.remove('depth-0', 'depth-1', 'depth-2');
     viewport.classList.add('depth-' + n);
@@ -781,6 +860,65 @@
     '</div>';
   }
 
+  /* Smart summary — single line that answers "can I ride?" */
+  function buildSmartSummary(wind, spot, trend, shore, fav, con) {
+    var parts = [];
+    var cls = 'summary-low';
+    var icon = '○';
+    var bestVerdict = null;
+
+    // Find best sport verdict
+    var verdicts = getSportVerdicts(wind.kts, spot.sports);
+    verdicts.forEach(function (v) {
+      if (!bestVerdict || (v.status.cls === 'verdict-good' && bestVerdict.status.cls !== 'verdict-good') ||
+          (v.status.cls === 'verdict-ok' && bestVerdict.status.cls === 'verdict-low')) {
+        bestVerdict = v;
+      }
+    });
+
+    if (bestVerdict) {
+      if (bestVerdict.status.cls === 'verdict-good') {
+        cls = 'summary-good';
+        icon = '◉';
+        parts.push(bestVerdict.status.text + ' para ' + bestVerdict.sport.toLowerCase());
+      } else if (bestVerdict.status.cls === 'verdict-ok') {
+        cls = 'summary-ok';
+        icon = '◎';
+        parts.push('Navegable para ' + bestVerdict.sport.toLowerCase());
+      } else {
+        parts.push('Viento insuficiente');
+      }
+    }
+
+    // Shore info
+    if (shore) {
+      parts.push(shore.text.toLowerCase());
+    } else if (fav) {
+      parts.push('dirección ' + fav.label.toLowerCase());
+    }
+
+    // Consistency
+    if (con.cls === 'consistency-erratic') {
+      parts.push('rachas irregulares');
+    } else if (con.cls === 'consistency-stable') {
+      parts.push('viento estable');
+    }
+
+    // Trend / micro forecast for actionable info
+    if (trend && trend.cls === 'trend-up') {
+      var micro = getMicroForecast(wind);
+      if (micro) {
+        parts.push(micro);
+      } else {
+        parts.push('subiendo');
+      }
+    } else if (trend && trend.cls === 'trend-down') {
+      parts.push('bajando');
+    }
+
+    return { text: parts.join(' · '), cls: cls, icon: icon };
+  }
+
   function renderDetail(spot, wind, marine, province) {
     currentSpotData = { spot: spot, wind: wind, marine: marine, province: province };
 
@@ -794,47 +932,136 @@
 
     var lv = windLevel(wind.kts);
     var con = consistencyLabel(wind.kts, wind.gusts);
-    var dirMatch = isWindInRange(wind.dirDeg, spot.bestDir);
-    var dirCls = dirMatch ? 'bestdir-ok' : 'bestdir-off';
-    var dirIcon = dirMatch ? '✓' : '✗';
     var trend = getWindTrend(wind);
     var shore = getShoreRelation(wind.dirDeg, spot.name);
     var fav = getDirectionFavorability(wind.dirDeg, spot.bestDir);
 
     var html = '';
 
-    // Editorial header — big name + location
+    // ===================== HEADER BAR =====================
     html +=
-      '<div class="detail-editorial">' +
-        '<div class="detail-editorial-name">' + spot.name + '</div>' +
-        '<div class="detail-editorial-loc">' + spot.region + ' · ' + (PROVINCES[province] || '') + '</div>' +
-        '<div class="detail-editorial-tags">' +
-          spot.sports.map(function (sp) { return '<span class="detail-etag">' + sp + '</span>'; }).join('') +
-          '<span class="detail-etag detail-etag-water">' + spot.water + '</span>' +
-          '<span class="detail-etag detail-etag-level">' + LEVEL_LABELS[spot.level] + '</span>' +
+      '<div class="detail-header">' +
+        '<button class="pane-back detail-back-btn" id="detailBackBtn">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>' +
+        '</button>' +
+        '<div class="detail-header-info">' +
+          '<div class="detail-header-name">' + spot.name + '</div>' +
+          '<div class="detail-header-loc">' + spot.region + ' \u00b7 ' + (PROVINCES[province] || '') + '</div>' +
+          '<div class="detail-header-tags">' +
+            spot.sports.map(function (sp) { return '<span class="detail-etag">' + sp + '</span>'; }).join('') +
+            '<span class="detail-etag detail-etag-water">' + spot.water + '</span>' +
+            '<span class="detail-etag detail-etag-level">' + LEVEL_LABELS[spot.level] + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="detail-header-actions">' +
+          '<a class="detail-action-btn" href="' + mapsUrl(spot.lat, spot.lng) + '" target="_blank" rel="noopener" title="Google Maps">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+          '</a>' +
+          '<button class="detail-action-btn" data-share-province="' + province + '" data-share-name="' + spot.name + '" title="Compartir">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>' +
+          '</button>' +
+          '<button class="detail-action-btn detail-action-wa" data-wa-province="' + province + '" data-wa-name="' + spot.name + '" title="Compartir por WhatsApp">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>' +
+          '</button>' +
         '</div>' +
       '</div>';
 
-    // Wind hero — big number + status row
+    // ===================== WIND HERO (always visible) =====================
+    var summary = buildSmartSummary(wind, spot, trend, shore, fav, con);
     html +=
-      '<div class="detail-wind-hero">' +
-        '<div class="detail-wind-big" style="color:' + windColor(lv) + '">' +
-          '<span class="dwb-kts" data-kts="' + wind.kts + '">' + wind.kts + '</span>' +
-          '<span class="dwb-unit">kts</span>' +
-          (trend ? '<span class="dwb-trend ' + trend.cls + '">' + trend.icon + ' ' + trend.text + '</span>' : '') +
+      '<div class="detail-hero-zone">' +
+        '<div class="detail-summary ' + summary.cls + '">' +
+          '<span class="summary-icon">' + summary.icon + '</span>' +
+          '<span class="summary-text">' + summary.text + '</span>' +
         '</div>' +
-        '<div class="detail-wind-status">' +
-          '<span class="dir-fav-badge ' + fav.cls + '">' + fav.label + '</span>' +
-          '<span class="dwm-dir">' + wind.dir + '</span>' +
-          '<span class="dwm-sep">·</span>' +
-          '<span class="dwm-gusts">Ráfagas ' + wind.gusts + ' kts</span>' +
-          '<span class="dwm-sep">·</span>' +
-          '<span class="detail-consistency ' + con.cls + '">' + con.text + '</span>' +
-          (shore ? '<span class="dwm-sep">·</span><span class="detail-shore ' + shore.cls + (shore.warn ? ' shore-warn' : '') + '">' + shore.icon + ' ' + shore.text + '</span>' : '') +
+        '<div class="detail-wind-hero">' +
+          '<div class="detail-wind-row">' +
+            '<div class="detail-wind-big" style="color:' + windColor(lv) + '">' +
+              '<span class="dwb-kts" data-kts="' + wind.kts + '">' + wind.kts + '</span>' +
+              '<span class="dwb-unit">kts</span>' +
+              (trend ? '<span class="dwb-trend ' + trend.cls + '">' + trend.icon + ' ' + trend.text + '</span>' : '') +
+            '</div>' +
+            '<div class="detail-compass" title="' + wind.dir + ' (' + Math.round(wind.dirDeg) + '\u00b0)">' +
+              '<svg class="compass-ring" viewBox="0 0 64 64">' +
+                '<circle cx="32" cy="32" r="29" fill="none" stroke="var(--white-06)" stroke-width="1"/>' +
+                '<text x="32" y="10" text-anchor="middle" font-size="7" fill="var(--white-20)" font-family="var(--font-mono)">N</text>' +
+                '<text x="56" y="35" text-anchor="middle" font-size="7" fill="var(--white-10)" font-family="var(--font-mono)">E</text>' +
+                '<text x="32" y="60" text-anchor="middle" font-size="7" fill="var(--white-10)" font-family="var(--font-mono)">S</text>' +
+                '<text x="8" y="35" text-anchor="middle" font-size="7" fill="var(--white-10)" font-family="var(--font-mono)">W</text>' +
+              '</svg>' +
+              '<svg class="compass-arrow" viewBox="0 0 24 24" style="transform:rotate(' + wind.dirDeg + 'deg)">' +
+                '<path d="M12 2 L15 10 L12 8 L9 10 Z" fill="' + windColor(lv) + '" opacity=".9"/>' +
+                '<path d="M12 22 L9 14 L12 16 L15 14 Z" fill="var(--white-10)"/>' +
+              '</svg>' +
+              '<span class="compass-label">' + wind.dir + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="detail-wind-status">' +
+            '<span class="dir-fav-badge ' + fav.cls + '">' + fav.label + '</span>' +
+            '<span class="dwm-gusts">R\u00e1fagas ' + wind.gusts + ' kts</span>' +
+            '<span class="dwm-sep">\u00b7</span>' +
+            '<span class="detail-consistency ' + con.cls + '">' + con.text + '</span>' +
+            (shore ? '<span class="dwm-sep">\u00b7</span><span class="detail-shore ' + shore.cls + (shore.warn ? ' shore-warn' : '') + '">' + shore.icon + ' ' + shore.text + '</span>' : '') +
+          '</div>' +
         '</div>' +
+        (shore && shore.warn ?
+          '<div class="detail-shore-warning">' +
+            '<span class="shore-warn-icon">\u26a0</span>' +
+            '<span class="shore-warn-text">Viento ' + shore.text.toLowerCase() + ' \u2014 precauci\u00f3n. Revis\u00e1 las condiciones antes de entrar y avis\u00e1 a alguien.</span>' +
+          '</div>' : '') +
       '</div>';
 
-    // Sport verdicts — navigability per sport
+    // ===================== TABS =====================
+    html +=
+      '<div class="detail-tabs">' +
+        '<button class="detail-tab active" data-dtab="timeline">Hoy</button>' +
+        '<button class="detail-tab" data-dtab="forecast">Pron\u00f3stico</button>' +
+        '<button class="detail-tab" data-dtab="sports">Deportes</button>' +
+        '<button class="detail-tab" data-dtab="conditions">Condiciones</button>' +
+      '</div>';
+
+    html += '<div class="detail-tab-content">';
+
+    // --- TAB: TIMELINE (Hoy) ---
+    html += '<div class="detail-tab-panel active" data-panel="timeline">';
+    html += buildNavTimeline(wind.forecast);
+    var navWindows = getNavWindow(wind);
+    if (navWindows) {
+      html += '<div class="detail-section-label" style="margin-top:.8rem">Ventanas navegables</div>';
+      html += '<div class="detail-nav-windows">';
+      navWindows.forEach(function (day) {
+        day.windows.forEach(function (w) {
+          html +=
+            '<div class="nav-window">' +
+              '<span class="nw-label">' + day.label + '</span>' +
+              '<span class="nw-time">' + w.from + ':00 \u2013 ' + w.to + ':00</span>' +
+              '<span class="nw-peak">pico ' + w.maxKts + ' kts</span>' +
+            '</div>';
+        });
+      });
+      html += '</div>';
+    } else {
+      html +=
+        '<div class="detail-nav-windows" style="margin-top:.8rem">' +
+          '<div class="nav-window nav-window-none">' +
+            '<span class="nw-label">Sin ventana navegable</span>' +
+            '<span class="nw-time">Viento < 12 kts en los pr\u00f3ximos 3 d\u00edas</span>' +
+          '</div>' +
+        '</div>';
+    }
+    html += '</div>';
+
+    // --- TAB: FORECAST ---
+    html += '<div class="detail-tab-panel" data-panel="forecast">';
+    if (wind.forecast && wind.forecast.length > 0) {
+      html += buildForecastHTML(wind.forecast);
+    } else {
+      html += '<div class="gc-no-wind">Sin datos de pron\u00f3stico</div>';
+    }
+    html += '</div>';
+
+    // --- TAB: SPORTS + GEAR ---
+    html += '<div class="detail-tab-panel" data-panel="sports">';
     var verdicts = getSportVerdicts(wind.kts, spot.sports);
     if (verdicts.length > 0) {
       html += '<div class="detail-verdicts">';
@@ -843,164 +1070,160 @@
           '<div class="verdict-chip ' + v.status.cls + '">' +
             '<span class="verdict-sport">' + v.sport + '</span>' +
             '<span class="verdict-status">' + v.status.text + '</span>' +
-            '<span class="verdict-range">' + v.min + '+ nav · ' + v.good + '+ óptimo</span>' +
+            '<span class="verdict-range">' + v.min + '+ nav \u00b7 ' + v.good + '+ \u00f3ptimo</span>' +
           '</div>';
       });
       html += '</div>';
     }
-
-    // Gear recommendation
-    var gear = getGearRecommendation(wind.kts, spot.sports);
-    if (gear.length > 0) {
-      html +=
-        '<div class="detail-section">' +
-          '<div class="detail-section-title">Equipo sugerido · ref. 80 kg</div>' +
-          '<div class="gear-grid">';
-      gear.forEach(function (g) {
-        html +=
-          '<div class="gear-item">' +
-            '<span class="gear-sport">' + g.sport + '</span>' +
-            '<span class="gear-size">' + g.size + '</span>' +
-          '</div>';
-      });
-      html += '</div></div>';
-    }
-
-    // Navigability windows
-    var navWindows = getNavWindow(wind);
-    if (navWindows) {
-      html += '<div class="detail-nav-windows">';
-      navWindows.forEach(function (day) {
-        day.windows.forEach(function (w) {
-          html +=
-            '<div class="nav-window">' +
-              '<span class="nw-label">' + day.label + '</span>' +
-              '<span class="nw-time">' + w.from + ':00 – ' + w.to + ':00</span>' +
-              '<span class="nw-peak">pico ' + w.maxKts + ' kts</span>' +
-            '</div>';
-        });
-      });
-      html += '</div>';
-    } else {
-      html +=
-        '<div class="detail-nav-windows">' +
-          '<div class="nav-window nav-window-none">' +
-            '<span class="nw-label">Sin ventana navegable</span>' +
-            '<span class="nw-time">Viento < 12 kts en los próximos 3 días</span>' +
-          '</div>' +
-        '</div>';
-    }
-
-    // Wind details grid
     html +=
-      '<div class="detail-section">' +
-        '<div class="detail-section-title">Detalle</div>' +
-        '<div class="detail-grid">' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Dirección ideal</span>' +
-            '<span class="detail-value detail-bestdir ' + dirCls + '">' + dirIcon + ' ' + (dirMatch ? 'Favorable' : 'Desfavorable') + '</span>' +
+      '<div class="detail-section-label" style="margin-top:1rem">Equipo recomendado</div>' +
+      '<div class="gear-calc">' +
+        '<div class="gc-inputs">' +
+          '<div class="gc-field">' +
+            '<label class="gc-label">Tu peso</label>' +
+            '<div class="gc-input-wrap">' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" class="gc-input" id="gcWeight" value="' + (localStorage.getItem('sopla-weight') || '80') + '" min="40" max="150" step="5">' +
+              '<span class="gc-unit">kg</span>' +
+            '</div>' +
           '</div>' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Ráfagas</span>' +
-            '<span class="detail-value-big" style="color:' + windColor(lv) + '">' + wind.gusts + ' kts</span>' +
-          '</div>' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Consistencia</span>' +
-            '<span class="detail-value">' + con.text + '</span>' +
+          '<div class="gc-field">' +
+            '<label class="gc-label">Viento</label>' +
+            '<div class="gc-input-wrap">' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" class="gc-input" id="gcWind" value="' + wind.kts + '" min="5" max="50" step="1">' +
+              '<span class="gc-unit">kts</span>' +
+            '</div>' +
           '</div>' +
         '</div>' +
+        '<div class="gc-results" id="gcResults">' +
+          buildGearCalcHTML(wind.kts, parseInt(localStorage.getItem('sopla-weight'), 10) || 80, spot.sports) +
+        '</div>' +
       '</div>';
+    html += '</div>';
 
-    // Forecast
-    if (wind.forecast && wind.forecast.length > 0) {
-      html +=
-        '<div class="detail-section">' +
-          '<div class="detail-section-title">Pronóstico 3 días</div>' +
-          buildForecastHTML(wind.forecast) +
-        '</div>';
-    }
-
-    // Swell + water temp
+    // --- TAB: CONDITIONS ---
+    html += '<div class="detail-tab-panel" data-panel="conditions">';
+    var condItems = '';
     if (marine) {
-      html +=
-        '<div class="detail-section">' +
-          '<div class="detail-section-title">Oleaje</div>' +
-          '<div class="detail-grid">' +
-            '<div class="detail-item">' +
-              '<span class="detail-label">Olas</span>' +
-              '<span class="detail-value detail-value-big">' + marine.waveH.toFixed(1) + ' m</span>' +
-            '</div>' +
-            '<div class="detail-item">' +
-              '<span class="detail-label">Período</span>' +
-              '<span class="detail-value detail-value-big">' + marine.wavePeriod.toFixed(1) + ' s</span>' +
-            '</div>' +
-            '<div class="detail-item">' +
-              '<span class="detail-label">Dirección</span>' +
-              '<span class="detail-value">' + marine.waveDir + '</span>' +
-            '</div>' +
-            '<div class="detail-item">' +
-              '<span class="detail-label">Swell</span>' +
-              '<span class="detail-value detail-value-big">' + marine.swellH.toFixed(1) + ' m</span>' +
-            '</div>' +
-            '<div class="detail-item">' +
-              '<span class="detail-label">Período swell</span>' +
-              '<span class="detail-value">' + marine.swellPeriod.toFixed(1) + ' s</span>' +
-            '</div>' +
-            (marine.waterTemp != null
-              ? '<div class="detail-item"><span class="detail-label">Temp. agua</span><span class="detail-value detail-value-big">' + marine.waterTemp + '°C</span></div>'
-              : '<div class="detail-item"><span class="detail-label">Dir. swell</span><span class="detail-value">' + marine.swellDir + '</span></div>'
-            ) +
-          '</div>' +
-        '</div>';
-    }
-
-    // Conditions
-    html +=
-      '<div class="detail-section">' +
-        '<div class="detail-section-title">Condiciones</div>' +
-        '<div class="detail-grid">' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Temperatura</span>' +
-            '<span class="detail-value">' + wind.temp + '°C</span>' +
-          '</div>' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Humedad</span>' +
-            '<span class="detail-value">' + wind.humidity + '%</span>' +
-          '</div>' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Presión</span>' +
-            '<span class="detail-value">' + wind.pressure + ' hPa</span>' +
-          '</div>' +
-          '<div class="detail-item">' +
-            '<span class="detail-label">Mejor época</span>' +
-            '<span class="detail-value">' + (BEST_SEASONS[province] || '—') + '</span>' +
-          '</div>' +
-          (marine && marine.waterTemp != null
-            ? ''
-            : '') +
+      condItems +=
+        '<div class="detail-item">' +
+          '<span class="detail-label">Olas</span>' +
+          '<span class="detail-value detail-value-big">' + marine.waveH.toFixed(1) + ' m</span>' +
         '</div>' +
-      '</div>';
-
-    // Shore warning
-    if (shore && shore.warn) {
-      html +=
-        '<div class="detail-shore-warning">' +
-          '<span class="shore-warn-icon">⚠</span>' +
-          '<span class="shore-warn-text">Viento ' + shore.text.toLowerCase() + ' — precaución. Revisá las condiciones antes de entrar y avisá a alguien.</span>' +
+        '<div class="detail-item">' +
+          '<span class="detail-label">Per\u00edodo</span>' +
+          '<span class="detail-value detail-value-big">' + marine.wavePeriod.toFixed(1) + ' s</span>' +
+        '</div>' +
+        '<div class="detail-item">' +
+          '<span class="detail-label">Swell</span>' +
+          '<span class="detail-value detail-value-big">' + marine.swellH.toFixed(1) + ' m \u00b7 ' + marine.swellDir + '</span>' +
         '</div>';
+      if (marine.waterTemp != null) {
+        condItems +=
+          '<div class="detail-item">' +
+            '<span class="detail-label">Temp. agua</span>' +
+            '<span class="detail-value detail-value-big">' + marine.waterTemp + '\u00b0C</span>' +
+          '</div>';
+      }
     }
-
-    // Actions
-    html +=
-      '<div class="detail-actions">' +
-        '<a class="detail-link" href="' + mapsUrl(spot.lat, spot.lng) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
-        '<button class="detail-share" data-share-province="' + province + '" data-share-name="' + spot.name + '">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>' +
-          ' Compartir' +
-        '</button>' +
+    condItems +=
+      '<div class="detail-item">' +
+        '<span class="detail-label">Temperatura</span>' +
+        '<span class="detail-value">' + wind.temp + '\u00b0C</span>' +
+      '</div>' +
+      '<div class="detail-item">' +
+        '<span class="detail-label">Humedad</span>' +
+        '<span class="detail-value">' + wind.humidity + '%</span>' +
+      '</div>' +
+      '<div class="detail-item">' +
+        '<span class="detail-label">Presi\u00f3n</span>' +
+        '<span class="detail-value">' + wind.pressure + ' hPa</span>' +
+      '</div>' +
+      '<div class="detail-item">' +
+        '<span class="detail-label">Mejor \u00e9poca</span>' +
+        '<span class="detail-value">' + (BEST_SEASONS[province] || '\u2014') + '</span>' +
       '</div>';
+    html += '<div class="detail-grid">' + condItems + '</div>';
+    html += '</div>';
+
+    html += '</div>'; // end tab-content
+
+    // ===================== PREV / NEXT SPOT NAV =====================
+    var prevSpot = getAdjacentSpot(-1);
+    var nextSpot = getAdjacentSpot(1);
+    html += '<div class="detail-spot-nav">';
+    if (prevSpot) {
+      html +=
+        '<button class="detail-spot-nav-btn nav-prev" data-spot-nav="-1">' +
+          '<span class="detail-nav-arrow">\u2190</span>' +
+          '<span class="detail-nav-spot-name">' + prevSpot.name + '</span>' +
+        '</button>';
+    } else {
+      html += '<button class="detail-spot-nav-btn nav-prev" disabled><span class="detail-nav-arrow">\u2190</span></button>';
+    }
+    if (nextSpot) {
+      html +=
+        '<button class="detail-spot-nav-btn nav-next" data-spot-nav="1">' +
+          '<span class="detail-nav-spot-name">' + nextSpot.name + '</span>' +
+          '<span class="detail-nav-arrow">\u2192</span>' +
+        '</button>';
+    } else {
+      html += '<button class="detail-spot-nav-btn nav-next" disabled><span class="detail-nav-arrow">\u2192</span></button>';
+    }
+    html += '</div>';
 
     spotDetail.innerHTML = html;
+
+    // Back button in detail header
+    var detailBackBtn = spotDetail.querySelector('#detailBackBtn');
+    if (detailBackBtn) {
+      detailBackBtn.addEventListener('click', function () {
+        pane2Back.click();
+      });
+    }
+
+    // Tab switching
+    spotDetail.querySelectorAll('.detail-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.dataset.dtab;
+        spotDetail.querySelectorAll('.detail-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.dtab === target); });
+        spotDetail.querySelectorAll('.detail-tab-panel').forEach(function (p) { p.classList.toggle('active', p.dataset.panel === target); });
+      });
+    });
+
+    // Gear calculator interactivity
+    var gcWeight = spotDetail.querySelector('#gcWeight');
+    var gcWind = spotDetail.querySelector('#gcWind');
+    if (gcWeight && gcWind) {
+      var calcSports = spot.sports;
+      function updateGearCalc() {
+        var w = parseInt(gcWeight.value, 10) || 80;
+        var k = parseInt(gcWind.value, 10) || 0;
+        localStorage.setItem('sopla-weight', w);
+        var el = spotDetail.querySelector('#gcResults');
+        if (el) el.innerHTML = buildGearCalcHTML(k, w, calcSports);
+      }
+      gcWeight.addEventListener('input', updateGearCalc);
+      gcWind.addEventListener('input', updateGearCalc);
+
+      // Prevent select-all on focus — place cursor at end instead
+      function preventSelectAll(e) {
+        var inp = e.target;
+        setTimeout(function () {
+          var len = inp.value.length;
+          inp.setSelectionRange(len, len);
+        }, 0);
+      }
+      gcWeight.addEventListener('focus', preventSelectAll);
+      gcWind.addEventListener('focus', preventSelectAll);
+    }
+
+    // Prev/Next spot navigation
+    spotDetail.querySelectorAll('[data-spot-nav]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = parseInt(btn.dataset.spotNav, 10);
+        navigateSpot(dir);
+      });
+    });
 
     // Count-up animation for detail kts
     requestAnimationFrame(function () {
@@ -1012,6 +1235,34 @@
     });
   }
 
+  /* Get adjacent spot for prev/next navigation */
+  function getAdjacentSpot(direction) {
+    if (!lastRender.spots || !currentSpotData) return null;
+    var currentName = currentSpotData.spot.name;
+    var idx = -1;
+    for (var i = 0; i < lastRender.spots.length; i++) {
+      if (lastRender.spots[i].name === currentName) { idx = i; break; }
+    }
+    if (idx === -1) return null;
+    var targetIdx = idx + direction;
+    if (targetIdx < 0 || targetIdx >= lastRender.spots.length) return null;
+    return lastRender.spots[targetIdx];
+  }
+
+  /* Navigate to adjacent spot */
+  function navigateSpot(direction) {
+    if (!lastRender.spots || !currentSpotData) return;
+    var currentName = currentSpotData.spot.name;
+    var idx = -1;
+    for (var i = 0; i < lastRender.spots.length; i++) {
+      if (lastRender.spots[i].name === currentName) { idx = i; break; }
+    }
+    if (idx === -1) return;
+    var targetIdx = idx + direction;
+    if (targetIdx < 0 || targetIdx >= lastRender.spots.length) return;
+    openSpot(targetIdx);
+  }
+
   /* -----------------------------------------------------------------------
      SELECT PROVINCE — Opens Pane 1
      ----------------------------------------------------------------------- */
@@ -1021,19 +1272,10 @@
     location.hash = province;
     activeFilters = { sport: null, level: null };
 
-    // Update dropdown
-    triggerContent.innerHTML =
-      '<span>' + PROVINCES[province] + '</span>' +
-      '<span class="trigger-clear" data-action="clear" title="Limpiar selección">' +
-        '<svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-      '</span>';
-    menu.querySelectorAll('.dropdown-option').forEach(function (o) {
-      o.classList.remove('selected');
-      if (o.dataset.province === province) o.classList.add('selected');
-    });
-    isOpen = false;
-    trigger.classList.remove('open');
-    menu.classList.remove('open');
+    // Update search input
+    searchInput.value = PROVINCES[province];
+    searchClear.classList.remove('hidden');
+    closeSearch();
 
     // Shift gradient hue
     var hue = PROVINCE_HUES[province] || 174;
@@ -1112,58 +1354,234 @@
   }
 
   /* -----------------------------------------------------------------------
-     DROPDOWN — Province selector
+     SMART SEARCH — Country / Region / Spot selector
      ----------------------------------------------------------------------- */
-  function updateDropdownDirection() {
-    var rect = trigger.getBoundingClientRect();
-    var spaceAbove = rect.top;
-    var spaceBelow = window.innerHeight - rect.bottom;
-    if (spaceBelow >= spaceAbove) {
-      dropdownWrap.classList.remove('drop-up');
-      dropdownWrap.classList.add('drop-down');
-    } else {
-      dropdownWrap.classList.remove('drop-down');
-      dropdownWrap.classList.add('drop-up');
+  function buildSearchIndex() {
+    searchIndex = [];
+    // Add countries
+    Object.keys(COUNTRIES).forEach(function (code) {
+      var c = COUNTRIES[code];
+      searchIndex.push({ type: 'country', code: code, label: c.name, flag: c.flag, searchText: normalize(c.name) });
+    });
+    // Add regions (provinces)
+    Object.keys(REGIONS).forEach(function (countryCode) {
+      var regs = REGIONS[countryCode];
+      var country = COUNTRIES[countryCode];
+      Object.keys(regs).forEach(function (regCode) {
+        searchIndex.push({
+          type: 'region', code: regCode, countryCode: countryCode,
+          label: regs[regCode],
+          sub: country ? country.flag + ' ' + country.name : '',
+          searchText: normalize(regs[regCode])
+        });
+      });
+    });
+    // Add spots
+    Object.keys(SPOTS_BY_COUNTRY).forEach(function (countryCode) {
+      var countrySpots = SPOTS_BY_COUNTRY[countryCode];
+      var country = COUNTRIES[countryCode];
+      Object.keys(countrySpots).forEach(function (regCode) {
+        var regName = REGIONS[countryCode] ? REGIONS[countryCode][regCode] : regCode;
+        countrySpots[regCode].forEach(function (spot) {
+          searchIndex.push({
+            type: 'spot', name: spot.name, regionCode: regCode, countryCode: countryCode,
+            label: spot.name,
+            sub: regName + (country ? ' · ' + country.flag : ''),
+            sports: spot.sports,
+            searchText: normalize(spot.name)
+          });
+        });
+      });
+    });
+  }
+
+  function normalize(str) {
+    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function searchSpots(query) {
+    if (!query || query.length < 1) return [];
+    var q = normalize(query);
+    var results = { countries: [], regions: [], spots: [] };
+
+    searchIndex.forEach(function (item) {
+      var idx = item.searchText.indexOf(q);
+      if (idx === -1) return;
+      var entry = Object.assign({}, item, { matchIdx: idx });
+      if (item.type === 'country') results.countries.push(entry);
+      else if (item.type === 'region') results.regions.push(entry);
+      else results.spots.push(entry);
+    });
+
+    // Sort: matches at start first, then alphabetical
+    var sorter = function (a, b) {
+      if (a.matchIdx !== b.matchIdx) return a.matchIdx - b.matchIdx;
+      return a.label.localeCompare(b.label);
+    };
+    results.countries.sort(sorter);
+    results.regions.sort(sorter);
+    results.spots.sort(sorter);
+
+    // Limit
+    results.spots = results.spots.slice(0, 8);
+    results.regions = results.regions.slice(0, 6);
+
+    return results;
+  }
+
+  function highlightMatch(text, query) {
+    if (!query) return text;
+    var q = normalize(query);
+    var nText = normalize(text);
+    var idx = nText.indexOf(q);
+    if (idx === -1) return text;
+    return text.substring(0, idx) + '<mark>' + text.substring(idx, idx + query.length) + '</mark>' + text.substring(idx + query.length);
+  }
+
+  function renderSearchResults(results, query) {
+    if (!results || (results.countries.length === 0 && results.regions.length === 0 && results.spots.length === 0)) {
+      if (query && query.length > 0) {
+        searchResults.innerHTML = '<div class="search-empty">Sin resultados</div>';
+        searchWrap.classList.add('open');
+      } else {
+        closeSearch();
+      }
+      return;
+    }
+
+    var html = '';
+    if (results.countries.length > 0) {
+      html += '<div class="search-section">Países</div>';
+      results.countries.forEach(function (c) {
+        html += '<button class="search-result" data-search-type="country" data-search-code="' + c.code + '">' +
+          '<span class="search-result-flag">' + c.flag + '</span>' +
+          '<span class="search-result-name">' + highlightMatch(c.label, query) + '</span>' +
+        '</button>';
+      });
+    }
+    if (results.regions.length > 0) {
+      html += '<div class="search-section">Provincias</div>';
+      results.regions.forEach(function (r) {
+        html += '<button class="search-result" data-search-type="region" data-search-code="' + r.code + '" data-search-country="' + r.countryCode + '">' +
+          '<span class="search-result-name">' + highlightMatch(r.label, query) + '</span>' +
+          '<span class="search-result-meta">' + r.sub + '</span>' +
+        '</button>';
+      });
+    }
+    if (results.spots.length > 0) {
+      html += '<div class="search-section">Spots</div>';
+      results.spots.forEach(function (s) {
+        html += '<button class="search-result" data-search-type="spot" data-search-spot="' + s.name + '" data-search-region="' + s.regionCode + '" data-search-country="' + s.countryCode + '">' +
+          '<span class="search-result-name">' + highlightMatch(s.label, query) + '</span>' +
+          '<span class="search-result-meta">' + s.sub + '</span>' +
+        '</button>';
+      });
+    }
+
+    searchResults.innerHTML = html;
+    searchWrap.classList.add('open');
+    searchOpen = true;
+  }
+
+  function closeSearch() {
+    searchWrap.classList.remove('open');
+    searchResults.innerHTML = '';
+    searchOpen = false;
+  }
+
+  function selectSpotDirect(countryCode, regionCode, spotName) {
+    var countrySpots = SPOTS_BY_COUNTRY[countryCode];
+    if (!countrySpots || !countrySpots[regionCode]) return;
+    var spots = countrySpots[regionCode];
+    var spot = null;
+    for (var i = 0; i < spots.length; i++) {
+      if (spots[i].name === spotName) { spot = spots[i]; break; }
+    }
+    if (!spot) return;
+    // First select the province to load pane1 data
+    selectProvince(regionCode);
+    // Then open the spot detail
+    pendingExpand = spotName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
+    var cached = getCachedData(regionCode);
+    if (cached) {
+      openSpotByName(pendingExpand, SPOTS[regionCode], cached.wind, cached.marine);
+      pendingExpand = null;
     }
   }
 
-  trigger.addEventListener('click', function (e) {
-    if (e.target.closest('[data-action="clear"]')) return;
-    if (!isOpen) updateDropdownDirection();
-    isOpen = !isOpen;
-    trigger.classList.toggle('open', isOpen);
-    menu.classList.toggle('open', isOpen);
+  buildSearchIndex();
+
+  // Search input events
+  var searchDebounce = null;
+  searchInput.addEventListener('input', function () {
+    var val = searchInput.value.trim();
+    searchClear.classList.toggle('hidden', val.length === 0);
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(function () {
+      if (val.length === 0) {
+        closeSearch();
+        return;
+      }
+      var results = searchSpots(val);
+      renderSearchResults(results, val);
+    }, 120);
   });
 
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.dropdown-wrap') && isOpen) {
-      isOpen = false;
-      trigger.classList.remove('open');
-      menu.classList.remove('open');
+  searchInput.addEventListener('focus', function () {
+    var val = searchInput.value.trim();
+    if (val.length > 0) {
+      var results = searchSpots(val);
+      renderSearchResults(results, val);
     }
   });
 
-  menu.addEventListener('click', function (e) {
-    var opt = e.target.closest('.dropdown-option');
-    if (!opt) return;
-    selectProvince(opt.dataset.province);
+  // Close search on outside click
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.search-wrap') && searchOpen) {
+      closeSearch();
+    }
   });
 
-  /* Clear selection */
-  trigger.addEventListener('click', function (e) {
-    var clearBtn = e.target.closest('[data-action="clear"]');
-    if (!clearBtn) return;
+  // Handle result clicks
+  searchResults.addEventListener('click', function (e) {
+    var result = e.target.closest('.search-result');
+    if (!result) return;
+    var type = result.dataset.searchType;
+
+    if (type === 'region') {
+      var regionCode = result.dataset.searchCode;
+      selectProvince(regionCode);
+    } else if (type === 'spot') {
+      var spotName = result.dataset.searchSpot;
+      var regionCode2 = result.dataset.searchRegion;
+      var countryCode = result.dataset.searchCountry;
+      searchInput.value = spotName;
+      searchClear.classList.remove('hidden');
+      closeSearch();
+      selectSpotDirect(countryCode, regionCode2, spotName);
+    } else if (type === 'country') {
+      // For now, show all regions of the country — select first region
+      searchInput.value = COUNTRIES[result.dataset.searchCode].name;
+      searchClear.classList.remove('hidden');
+      closeSearch();
+    }
+  });
+
+  // Clear button
+  searchClear.addEventListener('click', function (e) {
     e.stopPropagation();
-    showPane(0);
-    setGradientHue(174);
-    currentProvince = null;
-    activeFilters = { sport: null, level: null };
-    suppressHash = true;
-    location.hash = '';
-    triggerContent.innerHTML = '<span class="trigger-placeholder">Elegí tu provincia</span>';
-    menu.querySelectorAll('.dropdown-option').forEach(function (o) {
-      o.classList.remove('selected');
-    });
+    searchInput.value = '';
+    searchClear.classList.add('hidden');
+    closeSearch();
+    if (currentPane > 0) {
+      showPane(0);
+      setGradientHue(174);
+      currentProvince = null;
+      activeFilters = { sport: null, level: null };
+      suppressHash = true;
+      location.hash = '';
+    }
+    searchInput.focus();
   });
 
   /* Nearby button */
@@ -1171,6 +1589,13 @@
   if (nearbyBtn) {
     nearbyBtn.addEventListener('click', function () {
       searchNearby();
+    });
+  }
+
+  var bestBtn = document.getElementById('bestBtn');
+  if (bestBtn) {
+    bestBtn.addEventListener('click', function () {
+      searchBestNow();
     });
   }
 
@@ -1410,15 +1835,22 @@
     var slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
     var url = location.origin + location.pathname + '#' + province + '/' + slug;
 
+    // Build conditions text
+    var condText = name + ' \u2014 Sopla';
+    if (currentSpotData && currentSpotData.spot.name === name && currentSpotData.wind) {
+      var w = currentSpotData.wind;
+      condText = name + ' \u2014 ' + w.kts + 'kts ' + w.dir;
+      if (w.temp != null) condText += ' \u00b7 ' + w.temp + '\u00b0C';
+    }
+
     if (navigator.share) {
-      navigator.share({ title: name + ' — Sopla', url: url }).catch(function () {});
+      navigator.share({ title: name + ' \u2014 Sopla', text: condText, url: url }).catch(function () {});
     } else {
-      navigator.clipboard.writeText(url).then(function () {
+      navigator.clipboard.writeText(condText + '\n' + url).then(function () {
         showCopiedToast();
       }).catch(function () {
-        // Fallback
         var ta = document.createElement('textarea');
-        ta.value = url;
+        ta.value = condText + '\n' + url;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
@@ -1430,6 +1862,19 @@
     }
   }
 
+  function shareWhatsApp(province, name) {
+    var slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
+    var url = location.origin + location.pathname + '#' + province + '/' + slug;
+    var condText = name + ' \u2014 Sopla';
+    if (currentSpotData && currentSpotData.spot.name === name && currentSpotData.wind) {
+      var w = currentSpotData.wind;
+      condText = name + ' \u2014 ' + w.kts + 'kts ' + w.dir + ', ahora';
+      if (w.temp != null) condText += ' \u00b7 ' + w.temp + '\u00b0C';
+    }
+    var waUrl = 'https://wa.me/?text=' + encodeURIComponent(condText + '\n' + url);
+    window.open(waUrl, '_blank');
+  }
+
   function showCopiedToast() {
     var t = document.getElementById('copiedToast');
     t.textContent = 'Link copiado';
@@ -1438,10 +1883,17 @@
   }
 
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.detail-share');
+    var btn = e.target.closest('[data-share-province]');
     if (!btn) return;
     e.stopPropagation();
     shareSpot(btn.dataset.shareProvince, btn.dataset.shareName);
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-wa-province]');
+    if (!btn) return;
+    e.stopPropagation();
+    shareWhatsApp(btn.dataset.waProvince, btn.dataset.waName);
   });
 
   /* -----------------------------------------------------------------------
@@ -1454,6 +1906,11 @@
       } else if (currentPane === 1) {
         pane1Back.click();
       }
+    }
+    // Arrow keys for spot navigation in detail view
+    if (currentPane === 2 && !e.target.closest('input')) {
+      if (e.key === 'ArrowLeft') navigateSpot(-1);
+      if (e.key === 'ArrowRight') navigateSpot(1);
     }
   });
 
@@ -1511,35 +1968,6 @@
       .then(function (results) {
         globalWindCache = results[0];
         globalMarineCache = results[1];
-
-        // Update dropdown dots
-        var idx = 0;
-        Object.keys(SPOTS).forEach(function (prov) {
-          var maxKts = 0;
-          SPOTS[prov].forEach(function () {
-            if (globalWindCache[idx] && globalWindCache[idx].kts > maxKts) {
-              maxKts = globalWindCache[idx].kts;
-            }
-            idx++;
-          });
-          var opt = menu.querySelector('[data-province="' + prov + '"]');
-          if (!opt) return;
-          var lv = windLevel(maxKts);
-          var existing = opt.querySelector('.opt-dot');
-          if (existing) existing.remove();
-          var dot = document.createElement('span');
-          dot.className = 'opt-dot ' + windDotClass(lv);
-          opt.appendChild(dot);
-
-          // Add wind kts to dropdown option
-          var existingWind = opt.querySelector('.opt-wind');
-          if (existingWind) existingWind.remove();
-          var windSpan = document.createElement('span');
-          windSpan.className = 'opt-wind';
-          windSpan.style.color = windColor(lv);
-          windSpan.textContent = maxKts + ' kts';
-          opt.insertBefore(windSpan, opt.querySelector('.opt-count'));
-        });
 
         // Render hero ticker
         renderHeroTicker();
